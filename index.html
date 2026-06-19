@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProLine Center — Отделы продаж и поддержки под ключ | Коммерческое предложение</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --deep: #0B1120;
+  --navy: #131C31;
+  --surface: #F7F9FC;
+  --card: #FFFFFF;
+  --blue-500: #3B7DED;
+  --blue-400: #5B9AFF;
+  --blue-300: #93BBFF;
+  --blue-100: #E0ECFF;
+  --amber: #F5A623;
+  --amber-light: #FFF7E6;
+  --text-primary: #1A2036;
+  --text-secondary: #5A6478;
+  --text-muted: #8B95A8;
+  --border: #E2E8F0;
+  --red-soft: #FEF2F2;
+  --red-text: #DC4A4A;
+  --green-soft: #F0FDF4;
+  --green-text: #22A558;
+  --gradient-hero: linear-gradient(135deg, #0B1120 0%, #162040 40%, #1A2D55 70%, #0B1120 100%);
+  --gradient-blue: linear-gradient(135deg, #3B7DED, #5B9AFF);
+  --gradient-cta: linear-gradient(135deg, #F5A623, #F7B955);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow-card: 0 1px 3px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.06);
+  --shadow-hover: 0 8px 32px rgba(59,125,237,.12);
+  --transition: .3s cubic-bezier(.4,0,.2,1);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text-primary);
+  background: var(--surface);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── UTILITIES ─── */
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 96px 0; }
+.section-label {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue-500);
+  margin-bottom: 16px;
+  background: var(--blue-100);
+  padding: 6px 16px;
+  border-radius: 100px;
+}
+.section-title {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  letter-spacing: -.02em;
+}
+.section-subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  max-width: 640px;
+  line-height: 1.7;
+}
+
+/* ─── HERO ─── */
+.hero {
+  background: var(--gradient-hero);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 0 80px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(59,125,237,.15) 0%, transparent 70%);
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -150px; left: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(245,166,35,.08) 0%, transparent 70%);
+  animation: pulse-glow 8s ease-in-out 2s infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { transform: scale(1); opacity: .6; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+/* Grid pattern */
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at 50% 50%, black 30%, transparent 70%);
+}
+
+.hero-content { position: relative; z-index: 2; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(59,125,237,.15);
+  border: 1px solid rgba(59,125,237,.25);
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-size: 14px; font-weight: 600;
+  color: var(--blue-300);
+  margin-bottom: 32px;
+  backdrop-filter: blur(8px);
+}
+.hero-badge::before {
+  content: '';
+  width: 8px; height: 8px;
+  background: var(--blue-400);
+  border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .4; }
+}
+.hero h1 {
+  font-size: clamp(36px, 5.5vw, 64px);
+  font-weight: 900;
+  line-height: 1.08;
+  color: #fff;
+  margin-bottom: 24px;
+  letter-spacing: -.03em;
+  max-width: 720px;
+}
+.hero h1 span {
+  background: var(--gradient-blue);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: clamp(16px, 2vw, 20px);
+  color: rgba(255,255,255,.6);
+  max-width: 560px;
+  margin-bottom: 48px;
+  line-height: 1.7;
+}
+.hero-sub strong { color: rgba(255,255,255,.9); font-weight: 600; }
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 64px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-size: 16px; font-weight: 700;
+  text-decoration: none;
+  transition: var(--transition);
+  cursor: pointer; border: none;
+  font-family: inherit;
+}
+.btn-primary {
+  background: var(--gradient-cta);
+  color: var(--deep);
+  box-shadow: 0 4px 20px rgba(245,166,35,.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(245,166,35,.45);
+}
+.btn-secondary {
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.15);
+  backdrop-filter: blur(8px);
+}
+.btn-secondary:hover { background: rgba(255,255,255,.14); }
+
+/* Hero stats */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 48px;
+}
+.hero-stat { text-align: left; }
+.hero-stat-value {
+  font-size: 48px; font-weight: 900;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+.hero-stat-value .accent { color: var(--amber); }
+.hero-stat-label {
+  font-size: 14px; color: rgba(255,255,255,.45);
+  margin-top: 8px; font-weight: 500;
+}
+
+/* ─── PAIN SECTION ─── */
+.pain-section { background: var(--card); }
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 48px;
+}
+.pain-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+}
+.pain-card-top { flex: 1; }
+.pain-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.pain-card-top {
+  padding: 28px 28px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.pain-icon {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+  background: transparent;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.pain-icon img, .adv-icon img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+}
+.pain-card-top h3 {
+  font-size: 17px; font-weight: 700;
+  color: var(--red-text);
+  margin-bottom: 8px;
+}
+.pain-card-top p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+.pain-card-bottom {
+  padding: 20px 28px 28px;
+  background: var(--green-soft);
+}
+.solution-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--green-text);
+  margin-bottom: 10px;
+}
+.solution-label::before {
+  content: '✓';
+  font-size: 14px;
+  font-weight: 800;
+}
+.pain-card-bottom p {
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.65;
+  font-weight: 500;
+}
+
+/* ─── ADVANTAGES ─── */
+.advantages-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 48px;
+}
+.adv-card {
+  flex: 0 1 calc(33.333% - 14px);
+  padding: 32px 28px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.adv-card p { flex: 1; }
+.adv-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gradient-blue);
+  opacity: 0;
+  transition: var(--transition);
+}
+.adv-card:hover::before { opacity: 1; }
+.adv-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.adv-icon {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.adv-card h3 {
+  font-size: 17px; font-weight: 700;
+  margin-bottom: 10px;
+}
+.adv-card p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* ─── COMPARISON TABLE ─── */
+.compare-section { background: var(--card); }
+.compare-wrapper { margin-top: 48px; overflow-x: auto; }
+.compare-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  min-width: 600px;
+}
+.compare-table th,
+.compare-table td {
+  padding: 16px 24px;
+  text-align: left;
+  font-size: 15px;
+  border-bottom: 1px solid var(--border);
+}
+.compare-table thead th {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.compare-table thead th:first-child { border-radius: 16px 0 0 0; }
+.compare-table thead th:last-child { border-radius: 0 16px 0 0; }
+.compare-table tbody tr { transition: var(--transition); }
+.compare-table tbody tr:hover { background: var(--blue-100); }
+.compare-table tbody tr:last-child td { border-bottom: none; }
+.compare-table td:first-child { font-weight: 600; }
+.col-self { color: var(--red-text); text-align: center; }
+.col-pro { color: var(--green-text); font-weight: 700; text-align: center; }
+.compare-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 16px;
+  font-style: italic;
+}
+
+/* ─── PROCESS / STEPS ─── */
+.steps-track {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+.steps-track::before {
+  content: '';
+  position: absolute;
+  left: 28px; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--blue-500), var(--amber));
+  border-radius: 3px;
+}
+.step-item {
+  display: flex;
+  gap: 32px;
+  padding: 32px 0;
+  position: relative;
+}
+.step-marker {
+  flex-shrink: 0;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--gradient-blue);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 800;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(59,125,237,.3);
+  z-index: 1;
+}
+.step-content h3 {
+  font-size: 19px; font-weight: 700;
+  margin-bottom: 8px;
+  padding-top: 4px;
+}
+.step-content p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 560px;
+}
+
+/* ─── CLIENTS ─── */
+.clients-section { background: var(--card); }
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+.client-card {
+  padding: 24px 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+}
+.client-card:hover {
+  border-color: var(--blue-500);
+  box-shadow: var(--shadow-hover);
+}
+.client-logo {
+  height: 44px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.client-logo img {
+  max-height: 44px;
+  max-width: 140px;
+  object-fit: contain;
+}
+.client-name {
+  font-size: 20px; font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+.client-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ─── RESULTS ─── */
+.results-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 48px;
+}
+.result-item {
+  flex: 0 1 calc(50% - 10px);
+  display: flex; gap: 16px; align-items: center;
+  padding: 20px 24px;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  min-height: 72px;
+}
+.result-item:hover { border-color: var(--blue-500); }
+.result-check {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  background: transparent;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.result-check img { width: 100%; height: 100%; object-fit: contain; }
+.result-item p {
+  font-size: 15px; font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ─── CTA ─── */
+.cta-section {
+  background: var(--gradient-hero);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+.cta-content { position: relative; z-index: 1; }
+.cta-section h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 20px;
+  letter-spacing: -.02em;
+}
+.cta-section p {
+  font-size: 18px;
+  color: rgba(255,255,255,.6);
+  margin-bottom: 40px;
+  max-width: 500px;
+  margin-left: auto; margin-right: auto;
+}
+.cta-contacts {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+.cta-contact {
+  font-size: 15px;
+  color: rgba(255,255,255,.5);
+  display: flex; align-items: center; gap: 8px;
+}
+.cta-contact img { flex-shrink: 0; }
+.cta-contact strong { color: #fff; }
+
+/* ─── FOOTER ─── */
+.footer {
+  background: var(--deep);
+  padding: 32px 0;
+  text-align: center;
+}
+.footer p {
+  font-size: 14px;
+  color: rgba(255,255,255,.3);
+}
+
+/* ─── SCROLL ANIMATIONS ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .7s cubic-bezier(.4,0,.2,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .adv-card { flex-basis: calc(50% - 10px); }
+  .clients-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .section { padding: 64px 0; }
+  .hero { padding: 100px 0 60px; min-height: auto; }
+  .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .hero-stat-value { font-size: 28px !important; }
+  .pain-grid { grid-template-columns: 1fr; }
+  .adv-card { flex-basis: 100%; }
+  .clients-grid { grid-template-columns: repeat(2, 1fr); }
+  .result-item { flex-basis: 100%; }
+  .steps-track::before { left: 26px; }
+  .step-marker { width: 52px; height: 52px; font-size: 18px; }
+  .cta-contacts { flex-direction: column; align-items: center; gap: 16px; }
+  .btn { padding: 14px 28px; font-size: 15px; }
+}
+@media (max-width: 480px) {
+  .hero-stats { grid-template-columns: 1fr; gap: 20px; }
+  .hero-actions { flex-direction: column; }
+  .btn { width: 100%; justify-content: center; }
+  .clients-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero::before, .hero::after { animation: none; }
+  .hero-badge::before { animation: none; }
+}
+
+
+/* ─── НАПРАВЛЕНИЯ ─── */
+.dir-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:48px; }
+.dir-card { padding:28px 24px; border-radius:var(--radius); background:var(--card); border:1px solid var(--border); transition:var(--transition); }
+.dir-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-hover); border-color:var(--blue-500); }
+.dir-ico { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; background:var(--blue-100); }
+.dir-card h3 { font-size:16px; font-weight:700; margin-bottom:8px; }
+.dir-card p { font-size:13.5px; color:var(--text-secondary); line-height:1.6; }
+
+/* ─── FAQ ─── */
+.faq-list { margin-top:48px; max-width:880px; }
+.faq-item { background:var(--card); border:1px solid var(--border); border-radius:var(--radius-sm); margin-bottom:12px; overflow:hidden; transition:var(--transition); }
+.faq-item[open] { border-color:var(--blue-300); box-shadow:var(--shadow-card); }
+.faq-item summary { list-style:none; cursor:pointer; padding:20px 24px; font-size:16px; font-weight:600; color:var(--text-primary); display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.faq-item summary::-webkit-details-marker { display:none; }
+.faq-item summary::after { content:'+'; font-size:26px; font-weight:300; color:var(--blue-500); flex-shrink:0; line-height:1; transition:var(--transition); }
+.faq-item[open] summary::after { transform:rotate(45deg); }
+.faq-a { padding:0 24px 20px; font-size:14.5px; color:var(--text-secondary); line-height:1.7; }
+@media (max-width:1024px){ .dir-grid{ grid-template-columns:repeat(2,1fr);} }
+@media (max-width:560px){ .dir-grid{ grid-template-columns:1fr;} .faq-item summary{ font-size:15px;} }
+
+/* ─── ENHANCED ANIMATIONS ─── */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  background: var(--gradient-blue);
+  box-shadow: 0 0 12px rgba(91,154,255,.7);
+  z-index: 1000; transition: width .08s linear;
+}
+.reveal { will-change: opacity, transform; }
+.to-top {
+  position: fixed; right: 24px; bottom: 24px;
+  width: 50px; height: 50px; border-radius: 50%;
+  background: var(--gradient-cta); color: var(--deep);
+  border: none; cursor: pointer; display: grid; place-items: center;
+  font-size: 22px; font-weight: 800; line-height: 1;
+  box-shadow: 0 8px 24px rgba(245,166,35,.4);
+  opacity: 0; visibility: hidden; transform: translateY(16px) scale(.8);
+  transition: opacity .35s, transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+  z-index: 1000;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+.to-top:hover { transform: translateY(-3px) scale(1.07); box-shadow: 0 12px 32px rgba(245,166,35,.55); }
+/* Hero entrance */
+.hero-content > * { opacity: 0; transform: translateY(26px); animation: hero-in .85s cubic-bezier(.4,0,.2,1) forwards; }
+.hero-content > *:nth-child(1){ animation-delay:.10s; }
+.hero-content > *:nth-child(2){ animation-delay:.22s; }
+.hero-content > *:nth-child(3){ animation-delay:.34s; }
+.hero-content > *:nth-child(4){ animation-delay:.46s; }
+.hero-content > *:nth-child(5){ animation-delay:.58s; }
+@keyframes hero-in { to { opacity: 1; transform: translateY(0); } }
+/* Animated gradient sweep on hero highlight */
+.hero h1 span { background-size: 220% auto; animation: text-shimmer 5s linear infinite; }
+@keyframes text-shimmer { to { background-position: 220% center; } }
+/* Card hover micro-interaction on directions/advantages already lifts; add count pop */
+.count-up { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content > * { animation: none; opacity: 1; transform: none; }
+  .hero h1 span { animation: none; }
+  .scroll-progress { display: none; }
+  .to-top { transition: none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="container hero-content">
+    <div class="hero-badge">Отделы продаж, поддержки и helpdesk под ключ</div>
+    <h1>Постройте отдел продаж, а <span>операционку доверьте нам</span></h1>
+    <p class="hero-sub">
+      <strong>ProLine Center</strong> — не колл-центр. Мы партнёр, который берёт на себя найм, обучение и управление операторами, чтобы вы занимались <strong>ростом бизнеса</strong>.
+    </p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn btn-primary">Запустить бесплатный пилот →</a>
+      <a href="#how" class="btn btn-secondary">Как мы работаем</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-value">0 <span class="accent">₽</span></div>
+        <div class="hero-stat-label">Бесплатный пилот</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">5–150</div>
+        <div class="hero-stat-label">Сотрудников в отделах</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value"><span class="count-up" data-count="9" data-suffix="+"></span> <span class="accent">лет</span></div>
+        <div class="hero-stat-label">Опыт на рынке</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PARTNERSHIP PHILOSOPHY ═══ -->
+<section style="background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F172A 100%); padding: 96px 0; position: relative; overflow: hidden;">
+  <div style="position:absolute;inset:0;background-image:radial-gradient(circle at 20% 40%, rgba(59,125,237,.1) 0%, transparent 50%), radial-gradient(circle at 80% 60%, rgba(245,166,35,.07) 0%, transparent 50%);"></div>
+  <div class="container" style="position:relative;z-index:1;">
+
+    <div class="reveal" style="text-align:center; margin-bottom:20px;">
+      <span class="section-label" style="background:rgba(59,125,237,.15); color:#93BBFF;">Принцип работы ProLine Center</span>
+    </div>
+    <h2 class="reveal" style="font-size:clamp(26px,4vw,42px); font-weight:900; color:#fff; line-height:1.15; text-align:center; letter-spacing:-.02em; margin-bottom:24px;">
+      Мы не заменяем вашу команду.<br>Мы делаем её <span style="background:linear-gradient(135deg,#5B9AFF,#F5A623);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">сильнее</span>.
+    </h2>
+    <p class="reveal" style="font-size:clamp(15px,1.8vw,18px); color:rgba(255,255,255,.55); line-height:1.8; text-align:center; max-width:740px; margin:0 auto 56px;">
+      ProLine Center — это не подрядчик, который приходит и перестраивает всё под себя. Мы встраиваемся в вашу структуру и забираем <strong style="color:rgba(255,255,255,.9);">рутинные операционные задачи</strong>, которые отнимают время, но не ведут к росту. Ваш руководитель, HR и отдел кадров продолжают управлять — но теперь у них есть партнёр, который закрывает операционку. А если нужно — <strong style="color:rgba(255,255,255,.9);">организуем отдел с нуля полностью своими силами</strong>.
+    </p>
+
+    <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; max-width:1060px; margin:0 auto 56px;">
+
+      <div class="reveal" style="background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:32px 28px; backdrop-filter:blur(8px);">
+        <div style="width:44px;height:44px;border-radius:12px;background:rgba(99,102,241,.2);display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#818CF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3 style="font-size:17px; font-weight:700; color:#fff; margin-bottom:10px;">Руководитель — в фокусе на развитие</h3>
+        <p style="font-size:14px; color:rgba(255,255,255,.5); line-height:1.7;">Вместо прослушки звонков, разбора ошибок и контроля дисциплины — руководитель занимается стратегией и масштабированием. Рутина больше не съедает его время.</p>
+      </div>
+
+      <div class="reveal" style="background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:32px 28px; backdrop-filter:blur(8px);">
+        <div style="width:44px;height:44px;border-radius:12px;background:rgba(34,197,94,.2);display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3 style="font-size:17px; font-weight:700; color:#fff; margin-bottom:10px;">HR и отдел кадров — в тандеме</h3>
+        <p style="font-size:14px; color:rgba(255,255,255,.5); line-height:1.7;">Мы не конкурируем с вашим HR. Забираем подбор линейного персонала, адаптацию и рутинный контроль — а у HR появляется ресурс для улучшения процессов.</p>
+      </div>
+
+      <div class="reveal" style="background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:32px 28px; backdrop-filter:blur(8px);">
+        <div style="width:44px;height:44px;border-radius:12px;background:rgba(245,166,35,.2);display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3 style="font-size:17px; font-weight:700; color:#fff; margin-bottom:10px;">Вы решаете — мы исполняем</h3>
+        <p style="font-size:14px; color:rgba(255,255,255,.5); line-height:1.7;">Что отдать нам, а что оставить за собой — решает ваш руководитель. Мы подстраиваемся под вашу структуру, а не навязываем свою. Контроль всегда у вас.</p>
+      </div>
+
+      <div class="reveal" style="background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:32px 28px; backdrop-filter:blur(8px);">
+        <div style="width:44px;height:44px;border-radius:12px;background:rgba(236,72,153,.2);display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F472B6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3 style="font-size:17px; font-weight:700; color:#fff; margin-bottom:10px;">Ваш рост — наш рост</h3>
+        <p style="font-size:14px; color:rgba(255,255,255,.5); line-height:1.7;">Наша команда заинтересована в том, чтобы ваш бизнес развивался и масштабировался. Чем больше растёте вы — тем больше растём мы. Наши интересы совпадают.</p>
+      </div>
+
+    </div>
+
+    <div class="reveal" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; max-width:760px; margin:0 auto 40px;">
+      <div style="background:rgba(59,125,237,.08); border:1px solid rgba(59,125,237,.2); border-radius:14px; padding:24px 28px; text-align:center;">
+        <p style="font-size:14px; font-weight:700; color:#93BBFF; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">Режим усиления</p>
+        <p style="font-size:15px; color:rgba(255,255,255,.6); line-height:1.7;">Встраиваемся в вашу команду, берём рутину на себя. Все решения — по согласованию с вашим руководителем.</p>
+      </div>
+      <div style="background:rgba(245,166,35,.08); border:1px solid rgba(245,166,35,.2); border-radius:14px; padding:24px 28px; text-align:center;">
+        <p style="font-size:14px; font-weight:700; color:#FBBF24; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">Режим под ключ</p>
+        <p style="font-size:15px; color:rgba(255,255,255,.6); line-height:1.7;">Полностью организуем отдел с нуля: от подбора до управления. Вы получаете готовый, работающий результат.</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="max-width:720px; margin:0 auto; text-align:center; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:32px 36px;">
+      <p style="font-size:clamp(16px,2vw,20px); font-weight:700; color:#fff; margin-bottom:12px;">
+        Мы не берём плату за свои услуги отдельно
+      </p>
+      <p style="font-size:15px; color:rgba(255,255,255,.5); line-height:1.75;">
+        Просчитываем рентабельность и оцениваем, сможем ли работать на <strong style="color:rgba(255,255,255,.85);">ваших условиях</strong> — в рамках того бюджета, который вы уже закладываете на сотрудников. Если модель работает для обеих сторон — запускаем бесплатный пилот. Вы <strong style="color:rgba(255,255,255,.85);">не платите сверху</strong> за подбор, обучение, управление и инфраструктуру. Расчёт производится так, как удобно вам: по счёту, на банковскую карту или в криптовалюте.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ НАПРАВЛЕНИЯ ═══ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Направления</span>
+      <h2 class="section-title">Что мы закрываем</h2>
+      <p class="section-subtitle">Собираем и ведём команды под разные задачи — от продаж до технической поддержки. Один проект — выделенная команда, погружённая в ваш продукт.</p>
+    </div>
+    <div class="dir-grid">
+      <div class="dir-card reveal">
+        <div class="dir-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B7DED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <h3>Отдел продаж</h3>
+        <p>Входящие и исходящие, обработка заявок, дожим сделок, реактивация базы.</p>
+      </div>
+      <div class="dir-card reveal">
+        <div class="dir-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B7DED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+        <h3>Служба поддержки</h3>
+        <p>Клиентский сервис, обращения, звонки и чаты, работа первой линии.</p>
+      </div>
+      <div class="dir-card reveal">
+        <div class="dir-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B7DED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>Helpdesk</h3>
+        <p>Техническая поддержка, приём и маршрутизация заявок, первая линия.</p>
+      </div>
+      <div class="dir-card reveal">
+        <div class="dir-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B7DED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <h3>Лидогенерация</h3>
+        <p>Холодные звонки, квалификация лидов, наполнение воронки продаж.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PAIN / SOLUTION ═══ -->
+<section class="section pain-section" id="problems">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Проблемы и решения</span>
+      <h2 class="section-title">Знакомые трудности?<br>У нас готовые ответы</h2>
+      <p class="section-subtitle">Типичные проблемы при построении отдела своими силами — и то, как ProLine Center их решает.</p>
+    </div>
+    <div class="pain-grid">
+
+      <div class="pain-card reveal">
+        <div class="pain-card-top">
+          <div class="pain-icon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkY2QjRBIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0U4NDMyQSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjRTg0MzJBIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0LjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICAgIDxwYXRoIGQ9Ik0xOC0yQTIyIDIyIDAgMCAwLTQtMjJMLTQtMjIiLz4KICAgICAgPHBhdGggZD0iTTEyLTE2TC00LTIyTDItMTAiLz4KICAgICAgPHBhdGggZD0iTS0xOCAyQTIyIDIyIDAgMCAwIDQgMjIiLz4KICAgICAgPHBhdGggZD0iTS0xMiAxNkw0IDIyTC0yIDEwIi8+CiAgICA8L2c+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMjQiIGZpbGw9InVybCgjaCkiIG9wYWNpdHk9Ii42Ii8+CiAgPC9nPgo8L3N2Zz4=" alt="refresh"></div>
+          <h3>Текучка и бесконечный найм</h3>
+          <p>Поиск, собеседования, оформление. Сотрудники уходят — и всё по новой. Бюджет на рекламу вакансий и время HR уходят впустую.</p>
+        </div>
+        <div class="pain-card-bottom">
+          <div class="solution-label">Решение ProLine</div>
+          <p>Полностью берём найм на себя. Подбираем, проверяем, оформляем. Если сотрудник не справляется — инициируем замену по согласованию с вами или действуем самостоятельно, если вы доверили нам полное управление.</p>
+        </div>
+      </div>
+
+      <div class="pain-card reveal">
+        <div class="pain-card-top">
+          <div class="pain-icon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMkRENEE4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBFQTU3MyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMEVBNTczIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgICA8cGF0aCBkPSJNMC0yMnY0MCIvPgogICAgICA8cGF0aCBkPSJNLTI0LTE4Qy0yNC0xOC0xNi0yMiAwLTE0Ii8+CiAgICAgIDxwYXRoIGQ9Ik0yNC0xOEMyNC0xOCAxNi0yMiAwLTE0Ii8+CiAgICAgIDxwYXRoIGQ9Ik0tMjQtMTh2MzJDLTI0IDE0LTE2IDEwIDAgMTgiLz4KICAgICAgPHBhdGggZD0iTTI0LTE4djMyQzI0IDE0IDE2IDEwIDAgMTgiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="book"></div>
+          <h3>Долгое обучение и адаптация</h3>
+          <p>Новые сотрудники требуют недель подготовки. Без отлаженной системы качество страдает, а клиенты уходят к конкурентам.</p>
+        </div>
+        <div class="pain-card-bottom">
+          <div class="solution-label">Решение ProLine</div>
+          <p>Отработанная система обучения. Сотрудники выходят на линию подготовленными и показывают результат с первых дней работы.</p>
+        </div>
+      </div>
+
+      <div class="pain-card reveal">
+        <div class="pain-card-top">
+          <div class="pain-icon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjOUI2REZGIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzdDM0FFRCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjN0MzQUVEIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiPgogICAgICA8Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgICAgIDxwYXRoIGQ9Ik0tMy0yNGg2djZoLTZ6TS0zIDE4aDZ2NmgtNnpNLTI0LTNoNnY2aC02ek0xOC0zaDZ2NmgtNnpNLTE4LTE2bDQgNC00IDR6TTE0IDEybDQgNC00LTR6TS0xNiAxNGwtNCA0IDQtNHpNMTItMThsNC00LTQgNHoiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii45Ii8+CiAgICAgIDxwYXRoIGQ9Ik0wLTI3TDMtMjBoLTZ6TTAgMjdMMyAyMGgtNnpNLTI3IDBMLTIwLTN2NnpNMjcgMEwyMC0zdjZ6IiBmaWxsPSIjZmZmIi8+CiAgICAgIDxwYXRoIGQ9Ik0tMTktMTlMLTE0LTE1bC0zIDN6TTE5IDE5TDE0IDE1bDMtM3pNLTE5IDE5TC0xNSAxNGwzIDN6TTE5LTE5TDE1LTE0bC0zLTN6IiBmaWxsPSIjZmZmIi8+CiAgICA8L2c+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMjQiIGZpbGw9InVybCgjaCkiIG9wYWNpdHk9Ii42Ii8+CiAgPC9nPgo8L3N2Zz4=" alt="gear"></div>
+          <h3>Руководитель тонет в операционке</h3>
+          <p>Вместо стратегии и развития — прослушка звонков, разборы, контроль дисциплины. РОП не успевает заниматься ростом.</p>
+        </div>
+        <div class="pain-card-bottom">
+          <div class="solution-label">Решение ProLine</div>
+          <p>Наш админ-персонал ежедневно контролирует показатели, качество и дисциплину. РОП занимается развитием — мы усиливаем, а не заменяем.</p>
+        </div>
+      </div>
+
+      <div class="pain-card reveal">
+        <div class="pain-card-top">
+          <div class="pain-icon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRjU5RTBCIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0Q5NzcwNiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjRDk3NzA2IiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw1OCkiPgogICAgICA8ZWxsaXBzZSBjeD0iLTYiIGN5PSItNiIgcng9IjE4IiByeT0iMTIiIGZpbGw9IiNGQ0QzNEQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDxlbGxpcHNlIGN4PSItNiIgY3k9Ii0xMCIgcng9IjE4IiByeT0iMTIiIGZpbGw9IiNGQkJGMjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICAgIDxlbGxpcHNlIGN4PSI4IiBjeT0iNiIgcng9IjE4IiByeT0iMTIiIGZpbGw9IiNGQ0QzNEQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDxlbGxpcHNlIGN4PSI4IiBjeT0iMiIgcng9IjE4IiByeT0iMTIiIGZpbGw9IiNGNTlFMEIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICAgIDx0ZXh0IHg9IjgiIHk9IjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LWZhbWlseT0iQXJpYWwiPiQ8L3RleHQ+CiAgICA8L2c+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMjQiIGZpbGw9InVybCgjaCkiIG9wYWNpdHk9Ii42Ii8+CiAgPC9nPgo8L3N2Zz4=" alt="coins"></div>
+          <h3>Налоги и кадровая нагрузка</h3>
+          <p>Каждый штатный сотрудник — зарплатные налоги, больничные, отпускные, бухгалтерия, кадровое делопроизводство.</p>
+        </div>
+        <div class="pain-card-bottom">
+          <div class="solution-label">Решение ProLine</div>
+          <p>Все сотрудники оформлены у нас — вы не платите за них зарплатные налоги. А оплату нашей работы проводите как расходы по договору, что уменьшает налогооблагаемую базу и снижает вашу налоговую нагрузку.</p>
+        </div>
+      </div>
+
+      <div class="pain-card reveal">
+        <div class="pain-card-top">
+          <div class="pain-icon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRUY0NDQ0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0RDMjYyNiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjREMyNjI2IiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MikiPgogICAgICA8cGF0aCBkPSJNMC0yOEwyNiAxOGE0IDQgMCAwMS0zLjUgNkgtMjIuNWE0IDQgMCAwMS0zLjUtNloiIGZpbGw9IiNGRUUyRTIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDxsaW5lIHgxPSIwIiB5MT0iLTE0IiB4Mj0iMCIgeTI9IjYiIHN0cm9rZT0iI0VGNDQ0NCIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgPGNpcmNsZSBjeD0iMCIgY3k9IjE2IiByPSIzLjUiIGZpbGw9IiNFRjQ0NDQiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="warning"></div>
+          <h3>Риск дорогой ошибки</h3>
+          <p>Инвестировать в найм, обучение и оборудование — а потом обнаружить, что модель не работает. Деньги потрачены впустую.</p>
+        </div>
+        <div class="pain-card-bottom">
+          <div class="solution-label">Решение ProLine</div>
+          <p>Бесплатный пилотный запуск. Вы видите реальные результаты до подписания долгосрочного договора. Риск — нулевой.</p>
+        </div>
+      </div>
+
+      <div class="pain-card reveal">
+        <div class="pain-card-top">
+          <div class="pain-icon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjM0I4MkY2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzI1NjNFQiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMjU2M0VCIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiIHN0cm9rZT0iI2ZmZiIgZmlsbD0ibm9uZSI+CiAgICAgIDxwYXRoIGQ9Ik0wLTI2QzgtMjIgMTgtMjAgMjQtMjB2MThjMCAxNC0xMCAyMi0yNCAyOEMtMTQgNi0yNC0yLTI0LTJ2LTE4Qy0xOC0yMC04LTIyIDAtMjZ6IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjE1KSIvPgogICAgICA8cGF0aCBkPSJNLTggMkwtMyA4TDEwLTYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8L2c+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMjQiIGZpbGw9InVybCgjaCkiIG9wYWNpdHk9Ii42Ii8+CiAgPC9nPgo8L3N2Zz4=" alt="shield"></div>
+          <h3>Данные уходят на сторону</h3>
+          <p>Типичный аутсорсер работает на своей платформе. Вы теряете контроль над записями звонков, аналитикой и клиентской базой.</p>
+        </div>
+        <div class="pain-card-bottom">
+          <div class="solution-label">Решение ProLine</div>
+          <p>Работаем на вашей CRM и телефонии. Все данные, записи и аналитика остаются исключительно у вас. Полный контроль.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVANTAGES ═══ -->
+<section class="section" id="advantages">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Преимущества</span>
+      <h2 class="section-title">Почему выбирают<br>ProLine Center</h2>
+    </div>
+    <div class="advantages-grid">
+      <div class="adv-card reveal">
+        <div class="adv-icon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNjM2NkYxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzRGNDZFNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjNEY0NkU1IiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiPgogICAgICA8cGF0aCBkPSJNMC0yOEMwLTI4LTYtMTQtNiA0czIgMTYgNiAyNGM0LTggNi0xNiA2LTI0UzAtMjggMC0yOHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI0UwRTdGRiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICAgIDxjaXJjbGUgY3g9IjAiIGN5PSItNiIgcj0iNSIgZmlsbD0iIzYzNjZGMSIvPgogICAgICA8cGF0aCBkPSJNLTYgNEwtMTggMTJMLTggNnoiIGZpbGw9IiNDN0QyRkUiLz4KICAgICAgPHBhdGggZD0iTTYgNEwxOCAxMkw4IDZ6IiBmaWxsPSIjQzdEMkZFIi8+CiAgICAgIDxwYXRoIGQ9Ik0tNCAyNEwwIDMyTDQgMjQiIGZpbGw9IiNGOTczMTYiIG9wYWNpdHk9Ii45Ii8+CiAgICAgIDxwYXRoIGQ9Ik0tMiAyNEwwIDI4TDIgMjQiIGZpbGw9IiNGQkJGMjQiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="rocket"></div>
+        <h3>Бесплатный пилот</h3>
+        <p>Запускаем тестовый период без финансовых вложений. Оценивайте качество на реальных показателях, а не на обещаниях.</p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-icon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDZCNkQ0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA4OTFCMiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMDg5MUIyIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw1OCkiIHN0cm9rZT0iI2ZmZiIgZmlsbD0ibm9uZSI+CiAgICAgIDxyZWN0IHg9Ii0yNiIgeT0iLTIwIiB3aWR0aD0iNTIiIGhlaWdodD0iMzQiIHJ4PSI0IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjE1KSIvPgogICAgICA8bGluZSB4MT0iMCIgeTE9IjE0IiB4Mj0iMCIgeTI9IjIyIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8bGluZSB4MT0iLTEyIiB5MT0iMjIiIHgyPSIxMiIgeTI9IjIyIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cG9seWxpbmUgcG9pbnRzPSItMTQsLTQgLTYsNCAyLC0yIDE0LDgiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMzNEQzOTkiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="monitor"></div>
+        <h3>Ваша CRM и телефония</h3>
+        <p>Операторы работают в ваших системах. Все звонки, данные и аналитика остаются у вас — мы ничего не уносим.</p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-icon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjJDNTVFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzE2QTM0QSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMTZBMzRBIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1Niw1OCkiIHN0cm9rZT0iI2ZmZiIgZmlsbD0ibm9uZSI+CiAgICAgIDxjaXJjbGUgY3g9Ii00IiBjeT0iLTE0IiByPSIxMSIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC4yKSIvPgogICAgICA8cGF0aCBkPSJNLTI0IDIyYTIwIDIwIDAgMDE0MCAwIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjE1KSIvPgogICAgICA8cGF0aCBkPSJNMTYgMEwyMCA1TDI4LTYiIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzRBREU4MCIvPgogICAgPC9nPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2gpIiBvcGFjaXR5PSIuNiIvPgogIDwvZz4KPC9zdmc+" alt="usercheck"></div>
+        <h3>Выделенные сотрудники</h3>
+        <p>Один оператор — один проект. Не перебрасываем людей. Ваша команда полностью погружена в продукт.</p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-icon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjM0I4MkY2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFENEVEOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMUQ0RUQ4IiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiPgogICAgICA8cmVjdCB4PSItMjIiIHk9IjQiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxOCIgcng9IjMiIGZpbGw9IiM5M0M1RkQiLz4KICAgICAgPHJlY3QgeD0iLTUiIHk9Ii0xMCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjMyIiByeD0iMyIgZmlsbD0iIzYwQTVGQSIvPgogICAgICA8cmVjdCB4PSIxMiIgeT0iLTIyIiB3aWR0aD0iMTAiIGhlaWdodD0iNDQiIHJ4PSIzIiBmaWxsPSIjZmZmIi8+CiAgICAgIDxwYXRoIGQ9Ik0tMTgtMTZMLTItMTBMMTQtMjAiIHN0cm9rZT0iI0ZDRDM0RCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgICAgPGNpcmNsZSBjeD0iLTE4IiBjeT0iLTE2IiByPSIzIiBmaWxsPSIjRkNEMzREIi8+CiAgICAgIDxjaXJjbGUgY3g9Ii0yIiBjeT0iLTEwIiByPSIzIiBmaWxsPSIjRkNEMzREIi8+CiAgICAgIDxjaXJjbGUgY3g9IjE0IiBjeT0iLTIwIiByPSIzIiBmaWxsPSIjRkNEMzREIi8+CiAgICA8L2c+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMjQiIGZpbGw9InVybCgjaCkiIG9wYWNpdHk9Ii42Ii8+CiAgPC9nPgo8L3N2Zz4=" alt="chart"></div>
+        <h3>Полный цикл управления</h3>
+        <p>Найм, обучение, контроль, мотивация, замена неэффективных — всю операционку берём на себя. Работаем по согласованию с вашим руководителем или полностью автономно — как вам удобнее.</p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-icon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBEOTQ4OCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMEQ5NDg4IiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MikiIHN0cm9rZT0iI2ZmZiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgICAgPHBhdGggZD0iTS0yNC02TC0xNC0xNEwtNC02TDYtMTQiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgICA8cGF0aCBkPSJNNi0xNEwxNi02TDI2LTYiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgICA8cGF0aCBkPSJNLTQtNkw2IDRMMTYgNCIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgICAgIDxwYXRoIGQ9Ik0tMjQgNkwtMTIgNkwtNCAxNCIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgICAgIDxwYXRoIGQ9Ik0tNCAxNEw2IDYiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgICA8Y2lyY2xlIGN4PSItMTQiIGN5PSItMTQiIHI9IjMiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjUpIi8+CiAgICA8L2c+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMjQiIGZpbGw9InVybCgjaCkiIG9wYWNpdHk9Ii42Ii8+CiAgPC9nPgo8L3N2Zz4=" alt="handshake"></div>
+        <h3>Усиление вашей команды</h3>
+        <p>Не забираем работу у РОПа или HR. Работаем в тандеме — РОП развивает, отдел кадров получает надёжного партнёра.</p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-icon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRUFCMzA4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0NBOEEwNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjQ0E4QTA0IiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiPgogICAgICA8cGF0aCBkPSJNMi0yOEwtMTQgNGgxMkwtNCAyOEwxOC00SDRMMTYtMjh6IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNGRUYzQzciIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPC9nPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2gpIiBvcGFjaXR5PSIuNiIvPgogIDwvZz4KPC9zdmc+" alt="bolt"></div>
+        <h3>Работа в конкурентной среде</h3>
+        <p>Работаем в проектах с несколькими группами операторов параллельно. Не боимся сравнения — стабильно показываем результат.</p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-icon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMTBCOTgxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA1OTY2OSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMDU5NjY5IiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiIHN0cm9rZT0iI2ZmZiIgZmlsbD0ibm9uZSI+CiAgICAgIDxyZWN0IHg9Ii0yNCIgeT0iLTE2IiB3aWR0aD0iNDgiIGhlaWdodD0iMzQiIHJ4PSI2IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjE1KSIvPgogICAgICA8cGF0aCBkPSJNLTI0LThoNDgiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgICA8Y2lyY2xlIGN4PSIxNiIgY3k9IjQiIHI9IjQiIGZpbGw9IiNmZmYiLz4KICAgICAgPHBhdGggZD0iTS0xNi0xNnYtNGE0IDQgMCAwMTQtNGgyNCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="wallet"></div>
+        <h3>Без дополнительных расходов</h3>
+        <p>Мы работаем в рамках вашего бюджета на сотрудников. Просчитываем рентабельность и начинаем, только если условия устраивают обе стороны. Расчёт — как удобно вам: по счёту, на банковскую карту или в криптовалюте.</p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-icon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNjM2NkYxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzQzMzhDQSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjNDMzOENBIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiIHN0cm9rZT0iI2ZmZiIgZmlsbD0ibm9uZSI+CiAgICAgIDxwYXRoIGQ9Ik0tMjAgMjRWLTE2YTQgNCAwIDAxNC00aDMyYTQgNCAwIDAxNCA0djQwIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjEyKSIvPgogICAgICA8bGluZSB4MT0iLTI0IiB5MT0iMjQiIHgyPSIyNCIgeTI9IjI0IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cmVjdCB4PSItMTIiIHk9Ii04IiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiByeD0iMSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuNSkiLz4KICAgICAgPHJlY3QgeD0iNCIgeT0iLTgiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC41KSIvPgogICAgICA8cmVjdCB4PSItMTIiIHk9IjYiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC41KSIvPgogICAgICA8cmVjdCB4PSI0IiB5PSI2IiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiByeD0iMSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuNSkiLz4KICAgICAgPHBhdGggZD0iTTAtMjB2LTYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgIDxjaXJjbGUgY3g9IjAiIGN5PSItMjgiIHI9IjIiIGZpbGw9IiNGQ0QzNEQiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="building"></div>
+        <h3>9+ лет экспертизы</h3>
+        <p>Проверенные методики запуска. Не гонимся за быстрыми деньгами — строим долгосрочное партнёрство и растём вместе с вами.</p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-icon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRUM0ODk5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0RCMjc3NyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjREIyNzc3IiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiIHN0cm9rZT0iI2ZmZiIgZmlsbD0ibm9uZSI+CiAgICAgIDxlbGxpcHNlIGN4PSIwIiBjeT0iLTE2IiByeD0iMjIiIHJ5PSIxMCIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC4xNSkiLz4KICAgICAgPHBhdGggZD0iTS0yMi0xNnYxNGMwIDUuNSA5LjggMTAgMjIgMTBzMjItNC41IDIyLTEwdi0xNCIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgICAgIDxwYXRoIGQ9Ik0tMjItMnYxNGMwIDUuNSA5LjggMTAgMjIgMTBzMjItNC41IDIyLTEwdi0xNCIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xNCAxMGw0IDQgOC04IiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiM0QURFODAiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="database"></div>
+        <h3>Создадим CRM под вас</h3>
+        <p>Если у вас нет CRM-системы — разработаем её под ваши задачи и процессы. Готовое решение, адаптированное под ваш бизнес.</p>
+      </div>
+      <div class="adv-card reveal">
+        <div class="adv-icon"><svg viewBox="0 0 120 120" style="width:100%;height:100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ofg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#2563EB"/></linearGradient><radialGradient id="ofh" cx="35%" cy="30%" r="60%"><stop offset="0%" stop-color="#FFF" stop-opacity=".4"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient><filter id="ofs" x="-10%" y="-5%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#2563EB" flood-opacity=".35"/></filter></defs><g filter="url(#ofs)"><rect x="10" y="10" width="100" height="100" rx="24" fill="url(#ofg)"/><g transform="translate(60,62)" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="-24" y="-24" width="26" height="48" rx="3" fill="rgba(255,255,255,.18)"/><rect x="4" y="-10" width="20" height="34" rx="3" fill="rgba(255,255,255,.28)"/><line x1="-18" y1="-14" x2="-4" y2="-14"/><line x1="-18" y1="-2" x2="-4" y2="-2"/><line x1="-18" y1="10" x2="-4" y2="10"/><line x1="10" y1="2" x2="18" y2="2"/><line x1="10" y1="13" x2="18" y2="13"/></g></g><rect x="10" y="10" width="100" height="100" rx="24" fill="url(#ofh)" opacity=".6"/></svg></div>
+        <h3>Офис и удалённые команды</h3>
+        <p>У нас есть полностью оборудованный офис со штатными операторами и проверенные удалённые сотрудники. Соберём формат под вашу задачу — офис, удалёнка или смешанный.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BONUS: YANDEX ADS ═══ -->
+<section class="section" id="bonus" style="padding-top:0;">
+  <div class="container">
+    <div class="reveal" style="background:var(--gradient-hero); border-radius:20px; padding:clamp(32px,5vw,56px); position:relative; overflow:hidden;">
+      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at 72% 28%, black 18%, transparent 75%);mask-image:radial-gradient(ellipse at 72% 28%, black 18%, transparent 75%);"></div>
+      <div style="position:absolute;top:-120px;right:-80px;width:420px;height:420px;background:radial-gradient(circle,rgba(245,166,35,.14) 0%,transparent 70%);pointer-events:none;"></div>
+      <div style="position:relative;z-index:1;max-width:780px;">
+        <span style="display:inline-flex;align-items:center;gap:8px;background:rgba(245,166,35,.16);border:1px solid rgba(245,166,35,.3);color:#FBBF24;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:7px 16px;border-radius:100px;margin-bottom:20px;">Бонус для заказчиков</span>
+        <h2 style="font-size:clamp(24px,3.6vw,38px);font-weight:900;color:#fff;line-height:1.18;letter-spacing:-.02em;margin-bottom:16px;">Настроим рекламу в Яндекс Директ и Яндекс Бизнес — <span style="background:var(--gradient-cta);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">бесплатно</span></h2>
+        <p style="font-size:clamp(15px,1.8vw,17px);color:rgba(255,255,255,.62);line-height:1.75;margin-bottom:28px;">Профессиональная настройка рекламных кампаний нашими специалистами — без отдельной платы. Вы получаете поток целевых заявок, а наши операторы тут же их обрабатывают. Полный цикл — от клика до сделки — внутри одной команды.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <span style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 20px;color:#fff;font-weight:700;font-size:15px;">Яндекс Директ</span>
+          <span style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 20px;color:#fff;font-weight:700;font-size:15px;">Яндекс Бизнес</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COMPARISON ═══ -->
+<section class="section compare-section" id="compare">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Экономика</span>
+      <h2 class="section-title">Сравните затраты</h2>
+      <p class="section-subtitle">При самостоятельном построении отдела расходы не ограничиваются зарплатами операторов. Посмотрите, сколько стоит вся инфраструктура — и от чего мы вас избавляем.</p>
+    </div>
+    <div class="compare-wrapper reveal">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Статья расходов</th>
+            <th style="text-align:center">Своими силами</th>
+            <th style="text-align:center">С ProLine Center</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Реклама на поиск сотрудников</td><td class="col-self">Нужно оплачивать</td><td class="col-pro">Входит в стоимость</td></tr>
+          <tr><td>HR-менеджер / рекрутер</td><td class="col-self">Нужен в штате</td><td class="col-pro">Не нужен</td></tr>
+          <tr><td>Тренер для обучения</td><td class="col-self">Нужен в штате</td><td class="col-pro">Не нужен</td></tr>
+          <tr><td>Супервайзер и контроль качества</td><td class="col-self">Нужен в штате</td><td class="col-pro">Наш админ-персонал</td></tr>
+          <tr><td>Системный администратор</td><td class="col-self">Нужен в штате</td><td class="col-pro">Не нужен</td></tr>
+          <tr><td>Бухгалтерия и кадровый учёт</td><td class="col-self">Ваша нагрузка</td><td class="col-pro">Наша забота</td></tr>
+          <tr><td>Оборудование рабочих мест</td><td class="col-self">Покупаете и обслуживаете</td><td class="col-pro">Наше оборудование</td></tr>
+          <tr><td>Аренда и содержание офиса</td><td class="col-self">На вас</td><td class="col-pro">Наш офис или удалёнка</td></tr>
+          <tr><td>Зарплатные налоги</td><td class="col-self">Оплачиваете вы</td><td class="col-pro">Оплачиваем мы</td></tr>
+          <tr><td>Больничные, отпускные и подмена</td><td class="col-self">Платите и теряете в работе</td><td class="col-pro">Покрытие на нас</td></tr>
+          <tr><td>Настройка рекламы в Яндекс Директ и Бизнес</td><td class="col-self">Директолог / агентство</td><td class="col-pro">Бесплатно</td></tr>
+          <tr><td>Тестовый запуск (пилот)</td><td class="col-self">За ваш счёт</td><td class="col-pro">Бесплатно</td></tr>
+          <tr><td>Время на запуск</td><td class="col-self">1–3 месяца</td><td class="col-pro">14–30 дней</td></tr>
+          <tr><td>Масштабирование при росте</td><td class="col-self">Новый цикл найма</td><td class="col-pro">Быстро добавляем людей</td></tr>
+          <tr><td>Замена неэффективных</td><td class="col-self">Решаете сами</td><td class="col-pro">По согласованию или под ключ</td></tr>
+          <tr style="background:#FFF7E6;"><td style="font-weight:800;">Итог: во что реально обходится отдел</td><td class="col-self" style="font-weight:700;">Зарплаты + все статьи выше</td><td class="col-pro" style="font-weight:800;">В рамках вашего бюджета на ФОТ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Процесс</span>
+      <h2 class="section-title">Как мы работаем</h2>
+      <p class="section-subtitle">Прозрачный процесс от первого разговора до стабильно работающего отдела.</p>
+    </div>
+    <div class="steps-track">
+      <div class="step-item reveal">
+        <div class="step-marker">1</div>
+        <div class="step-content">
+          <h3>Знакомство и анализ задач</h3>
+          <p>Обсуждаем бизнес-модель, цели и ожидания. Определяем профиль сотрудников, объём работ и ключевые показатели.</p>
+        </div>
+      </div>
+      <div class="step-item reveal">
+        <div class="step-marker">2</div>
+        <div class="step-content">
+          <h3>Согласование условий</h3>
+          <p>Утверждаем систему мотивации, KPI и формат оплаты. Расчёт как удобно заказчику — по счёту, на банковскую карту или в криптовалюте. Подписываем договор оказания услуг.</p>
+        </div>
+      </div>
+      <div class="step-item reveal">
+        <div class="step-marker">3</div>
+        <div class="step-content">
+          <h3>Бесплатный пилотный запуск</h3>
+          <p>Ставим на пилот 1–2 операторов: подбираем, обучаем и подключаем к вашей CRM и телефонии. Смотрим показатели на реальных данных — и обе стороны решают, продолжать ли работу. Без вложений и обязательств.</p>
+        </div>
+      </div>
+      <div class="step-item reveal">
+        <div class="step-marker">4</div>
+        <div class="step-content">
+          <h3>Контроль и оптимизация</h3>
+          <p>Ежедневный контроль показателей, качества и дисциплины. Если сотрудник не справляется — согласовываем замену с вашим руководителем или решаем самостоятельно в режиме «под ключ». Постоянная обратная связь.</p>
+        </div>
+      </div>
+      <div class="step-item reveal">
+        <div class="step-marker">5</div>
+        <div class="step-content">
+          <h3>Масштабирование</h3>
+          <p>После успешного пилота выходим на целевые объёмы. Мы запускали отделы от 5 до 150 сотрудников — масштабируем под вашу задачу, рост и сезонные пики, сохраняя стабильную работу.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CLIENTS ═══ -->
+<section class="section clients-section" id="clients">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Клиенты</span>
+      <h2 class="section-title">Нам доверяют</h2>
+      <p class="section-subtitle">Работаем с компаниями от стартапов до крупнейших платформ — в том числе на субподряде у больших колл-центров.</p>
+    </div>
+    <div class="clients-grid reveal">
+      <div class="client-card">
+        <div class="client-logo"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+Cjxzdmcgd2lkdGg9IjUxMnB4IiBoZWlnaHQ9IjIwMXB4IiB2aWV3Qm94PSIwIDAgNTEyIDIwMSIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCI+Cgk8Zz4KCQk8cGF0aCBkPSJNODMuMTQ1Mjk5MSwwIEw1Ni4yNjM3MzYzLDAgQzI5LjM4MjE3MzQsMCA2LjI1MTUyNjI1LDIwLjAwNDg4NCA2LjI1MTUyNjI1LDU4Ljc2NDM0NjggQzYuMjUxNTI2MjUsODEuODk0OTkzOSAxNy41MDQyNzM1LDk5LjM5OTI2NzQgMzYuODg0MDA0OSwxMDguMTUxNDA0IEwwLjYyNTE1MjYyNSwxNzMuMTY3Mjc3IEMtMC42MjUxNTI2MjUsMTc1LjA0MjczNSAwLjYyNTE1MjYyNSwxNzYuOTE4MTkzIDIuNTAwNjEwNSwxNzYuOTE4MTkzIEwxOS4zNzk3MzE0LDE3Ni45MTgxOTMgQzIwLjYzMDAzNjYsMTc2LjkxODE5MyAyMS44ODAzNDE5LDE3Ni4yOTMwNCAyMi41MDU0OTQ1LDE3NS4wNDI3MzUgTDU1LjYzODU4MzYsMTExLjI3NzE2NyBMNjcuNTE2NDgzNSwxMTEuMjc3MTY3IEw2Ny41MTY0ODM1LDE3NS4wNDI3MzUgQzY3LjUxNjQ4MzUsMTc1LjY2Nzg4OCA2OC4xNDE2MzYxLDE3Ni45MTgxOTMgNjkuMzkxOTQxNCwxNzYuOTE4MTkzIEw4NC4zOTU2MDQ0LDE3Ni45MTgxOTMgQzg1LjY0NTkwOTYsMTc2LjkxODE5MyA4Ni4yNzEwNjIzLDE3Ni4yOTMwNCA4Ni4yNzEwNjIzLDE3NS4wNDI3MzUgTDg2LjI3MTA2MjMsMi41MDA2MTA1IEM4NS42NDU5MDk2LDAuNjI1MTUyNjI1IDg1LjAyMDc1NywwIDgzLjE0NTI5OTEsMCBMODMuMTQ1Mjk5MSwwIFogTTY3LjUxNjQ4MzUsOTYuMjczNTA0MyBMNTcuNTE0MDQxNSw5Ni4yNzM1MDQzIEMxNC4zNzg1MTA0LDk2LjI3MzUwNDMgMTcuNTA0MjczNSwxNS4wMDM2NjMgNTUuNjM4NTgzNiwxNS4wMDM2NjMgTDY4LjE0MTYzNjEsMTUuMDAzNjYzIEw2OC4xNDE2MzYxLDk2LjI3MzUwNDMgTDY3LjUxNjQ4MzUsOTYuMjczNTA0MyBaIiBmaWxsPSIjRkYwMDAwIj48L3BhdGg+CgkJPHBhdGggZD0iTTE3My4xNjcyNzcsNTguNzY0MzQ2OCBMMTU4LjE2MzYxNCw1OC43NjQzNDY4IEMxNTYuOTEzMzA5LDU4Ljc2NDM0NjggMTU2LjI4ODE1Niw1OS4zODk0OTk0IDE1Ni4yODgxNTYsNjAuNjM5ODA0NiBMMTU2LjI4ODE1NiwxMDUuNjUwNzk0IEwxMjguNzgxNDQxLDEwNS42NTA3OTQgTDEyOC43ODE0NDEsNjAuNjM5ODA0NiBDMTI4Ljc4MTQ0MSw1OS4zODk0OTk0IDEyOC4xNTYyODgsNTguNzY0MzQ2OCAxMjYuOTA1OTgzLDU4Ljc2NDM0NjggTDExMi41Mjc0NzMsNTguNzY0MzQ2OCBDMTExLjI3NzE2Nyw1OC43NjQzNDY4IDExMC42NTIwMTUsNTkuMzg5NDk5NCAxMTAuNjUyMDE1LDYwLjYzOTgwNDYgTDExMC42NTIwMTUsMTc1LjA0MjczNSBDMTEwLjY1MjAxNSwxNzYuMjkzMDQgMTExLjI3NzE2NywxNzYuOTE4MTkzIDExMi41Mjc0NzMsMTc2LjkxODE5MyBMMTI3LjUzMTEzNiwxNzYuOTE4MTkzIEMxMjguNzgxNDQxLDE3Ni45MTgxOTMgMTI5LjQwNjU5MywxNzYuMjkzMDQgMTI5LjQwNjU5MywxNzUuMDQyNzM1IEwxMjkuNDA2NTkzLDEyMC4wMjkzMDQgTDE1Ni45MTMzMDksMTIwLjAyOTMwNCBMMTU2LjkxMzMwOSwxNzUuMDQyNzM1IEMxNTYuOTEzMzA5LDE3Ni4yOTMwNCAxNTcuNTM4NDYyLDE3Ni45MTgxOTMgMTU4Ljc4ODc2NywxNzYuOTE4MTkzIEwxNzMuNzkyNDMsMTc2LjkxODE5MyBDMTc1LjA0MjczNSwxNzYuOTE4MTkzIDE3NS42Njc4ODgsMTc2LjI5MzA0IDE3NS42Njc4ODgsMTc1LjA0MjczNSBMMTc1LjY2Nzg4OCw2MC42Mzk4MDQ2IEMxNzUuMDQyNzM1LDU5LjM4OTQ5OTQgMTc0LjQxNzU4Miw1OC43NjQzNDY4IDE3My4xNjcyNzcsNTguNzY0MzQ2OCBMMTczLjE2NzI3Nyw1OC43NjQzNDY4IFogTTUxMC43NDk2OTUsMTYxLjI4OTM3NyBDNTEwLjc0OTY5NSwxNjAuNjY0MjI1IDUxMC4xMjQ1NDIsMTYwLjY2NDIyNSA1MDkuNDk5Mzg5LDE2MC42NjQyMjUgQzUwMy4yNDc4NjMsMTYwLjY2NDIyNSA0NjUuMTEzNTUzLDE3OC43OTM2NTEgNDY1LjExMzU1MywxMTguNzc4OTk5IEM0NjUuMTEzNTUzLDkyLjUyMjU4ODUgNDc1LjExNTk5NSw1NS42Mzg1ODM2IDQ5OC44NzE3OTUsNzcuNTE4OTI1NSBDNDk5LjQ5Njk0Nyw3OC4xNDQwNzgxIDUwMC4xMjIxLDc4LjE0NDA3ODEgNTAwLjc0NzI1Myw3OC4xNDQwNzgxIEM1MDEuMzcyNDA1LDc4LjE0NDA3ODEgNTAxLjk5NzU1OCw3Ny41MTg5MjU1IDUwMi42MjI3MTEsNzYuMjY4NjIwMyBMNTA4Ljg3NDIzNyw2NS42NDEwMjU2IEM1MDkuNDk5Mzg5LDY1LjAxNTg3MyA1MDkuNDk5Mzg5LDY0LjM5MDcyMDQgNTA5LjQ5OTM4OSw2My43NjU1Njc4IEM1MDkuNDk5Mzg5LDYyLjUxNTI2MjUgNTA4LjI0OTA4NCw2MS44OTAxMDk5IDUwNi45OTg3NzksNjEuMjY0OTU3MyBDNDY1LjczODcwNiw0MC42MzQ5MjA2IDQ0NC40ODM1MTYsNzguNzY5MjMwOCA0NDQuNDgzNTE2LDEyMy4xNTUwNjcgQzQ0NC40ODM1MTYsMTgwLjY2OTEwOSA0ODYuMzY4NzQyLDE4OC43OTYwOTMgNTEwLjEyNDU0MiwxNzEuMjkxODE5IEM1MTEuMzc0ODQ3LDE3MC42NjY2NjcgNTExLjM3NDg0NywxNjkuNDE2MzYxIDUxMS4zNzQ4NDcsMTY4Ljc5MTIwOSBMNTEwLjc0OTY5NSwxNjEuMjg5Mzc3IEw1MTAuNzQ5Njk1LDE2MS4yODkzNzcgWiBNNDA4LjIyNDY2NCwxMTEuOTAyMzIgTDQzNi45ODE2ODUsNjAuMDE0NjUyIEM0MzcuNjA2ODM4LDU5LjM4OTQ5OTQgNDM2Ljk4MTY4NSw1OC4xMzkxOTQxIDQzNi4zNTY1MzIsNTguMTM5MTk0MSBMNDIxLjk3ODAyMiw1OC4xMzkxOTQxIEM0MTcuNjAxOTU0LDU4LjEzOTE5NDEgNDE2LjM1MTY0OCw1OS4zODk0OTk0IDQxNS4xMDEzNDMsNjIuNTE1MjYyNSBDNDEzLjg1MTAzOCw2NS42NDEwMjU2IDM5Mi41OTU4NDksMTEwLjAyNjg2MiAzOTAuMDk1MjM4LDExMS45MDIzMiBMMzkwLjA5NTIzOCw2MC4wMTQ2NTIgQzM5MC4wOTUyMzgsNTkuMzg5NDk5NCAzODkuNDcwMDg1LDU4LjEzOTE5NDEgMzg4Ljg0NDkzMyw1OC4xMzkxOTQxIEwzNzMuMjE2MTE3LDU4LjEzOTE5NDEgQzM3Mi41OTA5NjUsNTguMTM5MTk0MSAzNzEuOTY1ODEyLDU4Ljc2NDM0NjggMzcxLjk2NTgxMiw2MC4wMTQ2NTIgTDM3MS45NjU4MTIsMTc1LjA0MjczNSBDMzcxLjk2NTgxMiwxNzUuNjY3ODg4IDM3Mi41OTA5NjUsMTc2LjkxODE5MyAzNzMuMjE2MTE3LDE3Ni45MTgxOTMgTDM4OC44NDQ5MzMsMTc2LjkxODE5MyBDMzkwLjA5NTIzOCwxNzYuOTE4MTkzIDM5MC4wOTUyMzgsMTc2LjI5MzA0IDM5MC4wOTUyMzgsMTc1LjA0MjczNSBMMzkwLjA5NTIzOCwxMTUuNjUzMjM2IEMzOTEuOTcwNjk2LDExNi45MDM1NDEgNDE4LjIyNzEwNiwxNzEuMjkxODE5IDQxOC44NTIyNTksMTczLjE2NzI3NyBDNDIwLjEwMjU2NCwxNzUuNjY3ODg4IDQyMi42MDMxNzUsMTc2LjkxODE5MyA0MjUuNzI4OTM4LDE3Ni45MTgxOTMgTDQ0MS4zNTc3NTMsMTc2LjkxODE5MyBDNDQyLjYwODA1OSwxNzYuOTE4MTkzIDQ0Mi42MDgwNTksMTc2LjI5MzA0IDQ0MS45ODI5MDYsMTc1LjA0MjczNSBMNDA4LjIyNDY2NCwxMTEuOTAyMzIgTDQwOC4yMjQ2NjQsMTExLjkwMjMyIFogTTI3MS4zMTYyMzksMTYxLjkxNDUzIEwyNjguMTkwNDc2LDE2MS45MTQ1MyBDMjY0LjQzOTU2LDE2MS45MTQ1MyAyNjMuODE0NDA4LDE2MC42NjQyMjUgMjYzLjgxNDQwOCwxNTcuNTM4NDYyIEwyNjMuODE0NDA4LDYwLjAxNDY1MiBDMjYzLjgxNDQwOCw1OC43NjQzNDY4IDI2My4xODkyNTUsNTguMTM5MTk0MSAyNjIuNTY0MTAzLDU4LjEzOTE5NDEgTDIxNC40MjczNSw1OC4xMzkxOTQxIEMyMTMuMTc3MDQ1LDU4LjEzOTE5NDEgMjEyLjU1MTg5Myw1OC43NjQzNDY4IDIxMi41NTE4OTMsNjAuMDE0NjUyIEMyMTIuNTUxODkzLDg2LjI3MTA2MjMgMjEzLjE3NzA0NSwxMzAuMDMxNzQ2IDE5NS42NzI3NzIsMTYxLjkxNDUzIEwxOTAuNjcxNTUxLDE2MS45MTQ1MyBDMTg5LjQyMTI0NSwxNjEuOTE0NTMgMTg4Ljc5NjA5MywxNjIuNTM5NjgzIDE4OC43OTYwOTMsMTYzLjc4OTk4OCBMMTg4Ljc5NjA5MywxOTguMTczMzgyIEMxODguNzk2MDkzLDE5OS40MjM2ODcgMTkwLjA0NjM5OCwyMDAuMDQ4ODQgMTkwLjY3MTU1MSwyMDAuMDQ4ODQgTDIwMS45MjQyOTgsMjAwLjA0ODg0IEMyMDQuNDI0OTA4LDIwMC4wNDg4NCAyMDUuNjc1MjE0LDE5OC4xNzMzODIgMjA1LjY3NTIxNCwxOTYuMjk3OTI0IEwyMDUuNjc1MjE0LDE3Ni45MTgxOTMgTDI1Ni4zMTI1NzYsMTc2LjkxODE5MyBMMjU2LjMxMjU3NiwxOTguMTczMzgyIEMyNTYuMzEyNTc2LDE5OC43OTg1MzUgMjU2LjkzNzcyOSwyMDAuMDQ4ODQgMjU4LjE4ODAzNCwyMDAuMDQ4ODQgTDI3MC42OTEwODcsMjAwLjA0ODg0IEMyNzEuOTQxMzkyLDIwMC4wNDg4NCAyNzMuODE2ODUsMTk4Ljc5ODUzNSAyNzMuODE2ODUsMTk2LjI5NzkyNCBMMjczLjgxNjg1LDE2My43ODk5ODggQzI3My4xOTE2OTcsMTYyLjUzOTY4MyAyNzIuNTY2NTQ1LDE2MS45MTQ1MyAyNzEuMzE2MjM5LDE2MS45MTQ1MyBMMjcxLjMxNjIzOSwxNjEuOTE0NTMgWiBNMjQ1LjA1OTgyOSwxNjEuOTE0NTMgTDIxMC4wNTEyODIsMTYxLjkxNDUzIEMyMjAuMDUzNzI0LDE0NS42NjA1NjIgMjI5LjQzMTAxMywxMTkuNDA0MTUxIDIyOS40MzEwMTMsNzMuMTQyODU3MSBMMjQ1LjA1OTgyOSw3My4xNDI4NTcxIEwyNDUuMDU5ODI5LDE2MS45MTQ1MyBMMjQ1LjA1OTgyOSwxNjEuOTE0NTMgWiBNMzIwLjA3ODE0NCw1NS42Mzg1ODM2IEMyOTQuNDQ2ODg2LDU1LjYzODU4MzYgMjgyLjU2ODk4Nyw4Ny41MjEzNjc1IDI4Mi41Njg5ODcsMTIyLjUyOTkxNSBDMjgyLjU2ODk4NywxODAuMDQzOTU2IDMyMi41Nzg3NTUsMTg4Ljc5NjA5MyAzNTAuMDg1NDcsMTcxLjkxNjk3MiBDMzUxLjMzNTc3NSwxNzEuMjkxODE5IDM1MS4zMzU3NzUsMTcwLjY2NjY2NyAzNTEuMzM1Nzc1LDE3MC4wNDE1MTQgTDM0OS40NjAzMTcsMTYxLjkxNDUzIEMzNDkuNDYwMzE3LDE2MS4yODkzNzcgMzQ4LjgzNTE2NSwxNjAuNjY0MjI1IDM0Ny41ODQ4NiwxNjAuNjY0MjI1IEMzMzcuNTgyNDE4LDE2MC42NjQyMjUgMzAyLjU3Mzg3MSwxNzguMTY4NDk4IDMwMi41NzM4NzEsMTIxLjI3OTYwOSBDMzE1LjA3NjkyMywxMjIuNTI5OTE1IDMxNS4wNzY5MjMsMTIyLjUyOTkxNSAzNTIuNTg2MDgxLDEyMi41Mjk5MTUgQzM1MS45NjA5MjgsOTMuNzcyODkzOCAzNDguODM1MTY1LDU1LjYzODU4MzYgMzIwLjA3ODE0NCw1NS42Mzg1ODM2IEwzMjAuMDc4MTQ0LDU1LjYzODU4MzYgWiBNMzAzLjE5OTAyMywxMDguMTUxNDA0IEMzMDMuMTk5MDIzLDYyLjUxNTI2MjUgMzMzLjIwNjM0OSw1My43NjMxMjU4IDMzMy4yMDYzNDksMTA2LjkwMTA5OSBDMzIwLjA3ODE0NCwxMDYuOTAxMDk5IDMxNC40NTE3NywxMDYuOTAxMDk5IDMwMy4xOTkwMjMsMTA4LjE1MTQwNCBMMzAzLjE5OTAyMywxMDguMTUxNDA0IFoiIGZpbGw9IiMwMDAwMDAiPjwvcGF0aD4KCTwvZz4KPC9zdmc+Cg==" alt="Яндекс"></div>
+        <div class="client-desc">Бизнес · Директ · Практикум · 360</div>
+      </div>
+      <div class="client-card">
+        <div class="client-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgNjAiIHdpZHRoPSIyMDAiIGhlaWdodD0iNjAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJhdmciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjOTdDRjI2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzZBQUYxOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxOCIgcj0iOCIgZmlsbD0iIzk3Q0YyNiIvPgogIDxjaXJjbGUgY3g9IjQwIiBjeT0iMTQiIHI9IjUiIGZpbGw9IiNGRjYxNjMiLz4KICA8Y2lyY2xlIGN4PSI0MCIgY3k9IjM0IiByPSI1IiBmaWxsPSIjMDRFMDYxIi8+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIzOCIgcj0iNCIgZmlsbD0iIzc1NEZGRSIvPgogIDx0ZXh0IHg9IjY1IiB5PSIzOCIgZm9udC1mYW1pbHk9IkludGVyLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMzMzMiIGxldHRlci1zcGFjaW5nPSItMSI+YXZpdG88L3RleHQ+Cjwvc3ZnPg==" alt="Авито"></div>
+        <div class="client-desc">Служба поддержки Авито Аренда</div>
+      </div>
+      <div class="client-card">
+        <div class="client-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgNjAiIHdpZHRoPSIyMDAiIGhlaWdodD0iNjAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsZWciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNEY0NkU1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzdDM0FFRCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNCIgeT0iMTYiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMCIgcng9IjMiIGZpbGw9InVybCgjbGVnKSIgb3BhY2l0eT0iLjE1Ii8+CiAgPHBhdGggZD0iTTIyIDhMNCAyNGg4djE4aDIwVjI0aDhMMjIgOHoiIGZpbGw9InVybCgjbGVnKSIvPgogIDxyZWN0IHg9IjE3IiB5PSIzMCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEyIiByeD0iMSIgZmlsbD0iI2ZmZiIvPgogIDx0ZXh0IHg9IjUwIiB5PSIyOCIgZm9udC1mYW1pbHk9IkludGVyLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiM0RjQ2RTUiPkxpa2U8L3RleHQ+CiAgPHRleHQgeD0iNTAiIHk9IjQ2IiBmb250LWZhbWlseT0iSW50ZXIsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzY2NiI+RXN0YXRlPC90ZXh0Pgo8L3N2Zz4=" alt="Like Estate"></div>
+        <div class="client-desc">Лидогенерация для ЖК</div>
+      </div>
+      <div class="client-card">
+        <div class="client-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgNjAiIHdpZHRoPSIyMDAiIGhlaWdodD0iNjAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJvZ2ciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMEVBNUU5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAzNjlBMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMTAiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzOCIgcng9IjEwIiBmaWxsPSJ1cmwoI29nZykiLz4KICA8dGV4dCB4PSIyMSIgeT0iMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlcixBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZmZmIj5PRzwvdGV4dD4KICA8dGV4dCB4PSI1MCIgeT0iMjgiIGZvbnQtZmFtaWx5PSJJbnRlcixBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMDM2OUExIj7QntCU0JbQntCaPC90ZXh0PgogIDx0ZXh0IHg9IjUwIiB5PSI0NiIgZm9udC1mYW1pbHk9IkludGVyLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM2NjYiPtCT0YDRg9C/0L88L3RleHQ+Cjwvc3ZnPg==" alt="ОДЖОК Групп"></div>
+        <div class="client-desc">Лидогенерация и службы поддержки</div>
+      </div>
+      <div class="client-card">
+        <div class="client-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgNjAiIHdpZHRoPSIyMDAiIGhlaWdodD0iNjAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJuc2ciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjREMyNjI2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzk5MUIxQiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMTAiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzOCIgcng9IjEwIiBmaWxsPSJ1cmwoI25zZykiLz4KICA8dGV4dCB4PSIyMSIgeT0iMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlcixBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZmZmIj7QnTwvdGV4dD4KICA8dGV4dCB4PSI1MCIgeT0iMzUiIGZvbnQtZmFtaWx5PSJJbnRlcixBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjREMyNjI2IiBsZXR0ZXItc3BhY2luZz0iLTAuNSI+0J3QodCh0JQ8L3RleHQ+Cjwvc3ZnPg==" alt="НССД"></div>
+        <div class="client-desc">Списание долгов физических лиц</div>
+      </div>
+      <div class="client-card">
+        <div class="client-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgNjAiIHdpZHRoPSIyMDAiIGhlaWdodD0iNjAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJncmciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRTY1MTAwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0JGMzYwQyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMTAiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzOCIgcng9IjgiIGZpbGw9InVybCgjZ3JnKSIvPgogIDxwYXRoIGQ9Ik0yMSAxNkwxMCAyOGg2djEwaDEwVjI4aDZMMjEgMTZ6IiBmaWxsPSIjZmZmIi8+CiAgPHRleHQgeD0iNTAiIHk9IjM3IiBmb250LWZhbWlseT0iSW50ZXIsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI0JGMzYwQyIgbGV0dGVyLXNwYWNpbmc9Ii0wLjUiPtCT0YDQsNC90LXQu9GMPC90ZXh0Pgo8L3N2Zz4=" alt="Гранель"></div>
+        <div class="client-desc">Лидогенерация клиентов</div>
+      </div>
+      <div class="client-card">
+        <div class="client-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgNjAiIHdpZHRoPSIyMDAiIGhlaWdodD0iNjAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzZGciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkREODM1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0Y5QTgyNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMTAiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzOCIgcng9IjgiIGZpbGw9IiMwRDdEMkMiLz4KICA8cGF0aCBkPSJNMTIgMjlsNiA2IDEyLTE0IiBzdHJva2U9IiNGREQ4MzUiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHRleHQgeD0iNTAiIHk9IjM4IiBmb250LWZhbWlseT0iSW50ZXIsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBEN0QyQyIgbGV0dGVyLXNwYWNpbmc9IjEiPtCh0JTQrdCaPC90ZXh0Pgo8L3N2Zz4=" alt="СДЭК"></div>
+        <div class="client-desc">Транспортная компания, служба поддержки</div>
+      </div>
+      <div class="client-card">
+        <div class="client-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgNjAiIHdpZHRoPSIyMDAiIGhlaWdodD0iNjAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0c2ciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMTU2NUMwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBENDdBMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMTAiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzOCIgcng9IjgiIGZpbGw9InVybCgjdHNnKSIvPgogIDx0ZXh0IHg9IjIxIiB5PSIzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmYiPtCm0KM8L3RleHQ+CiAgPHRleHQgeD0iNTAiIHk9IjM3IiBmb250LWZhbWlseT0iSW50ZXIsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzBENDdBMSIgbGV0dGVyLXNwYWNpbmc9Ii0wLjUiPtCm0KPQn9CY0KE8L3RleHQ+Cjwvc3ZnPg==" alt="ЦУПИС"></div>
+        <div class="client-desc">Служба поддержки</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RESULTS ═══ -->
+<section class="section" id="results">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Итог</span>
+      <h2 class="section-title">Что вы получаете</h2>
+    </div>
+    <div class="results-grid">
+      <div class="result-item reveal"><div class="result-check"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjJDNTVFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzE2QTM0QSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMTZBMzRBIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiPgogICAgICA8cGF0aCBkPSJNLTE0IDJMLTQgMTRMMTYtMTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="check"></div><p>Готовый отдел продаж или поддержки без затрат на построение</p></div>
+      <div class="result-item reveal"><div class="result-check"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjJDNTVFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzE2QTM0QSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMTZBMzRBIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiPgogICAgICA8cGF0aCBkPSJNLTE0IDJMLTQgMTRMMTYtMTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="check"></div><p>Персонал подобран, обучен и работает под контролем — по согласованию с вами или полностью автономно</p></div>
+      <div class="result-item reveal"><div class="result-check"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjJDNTVFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzE2QTM0QSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMTZBMzRBIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiPgogICAgICA8cGF0aCBkPSJNLTE0IDJMLTQgMTRMMTYtMTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="check"></div><p>Все данные на вашей CRM и телефонии — полный контроль</p></div>
+      <div class="result-item reveal"><div class="result-check"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjJDNTVFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzE2QTM0QSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMTZBMzRBIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiPgogICAgICA8cGF0aCBkPSJNLTE0IDJMLTQgMTRMMTYtMTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="check"></div><p>Никаких налогов и кадровых расходов — сотрудники у нас</p></div>
+      <div class="result-item reveal"><div class="result-check"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjJDNTVFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzE2QTM0QSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMTZBMzRBIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiPgogICAgICA8cGF0aCBkPSJNLTE0IDJMLTQgMTRMMTYtMTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="check"></div><p>Выделенные операторы — один человек на один проект</p></div>
+      <div class="result-item reveal"><div class="result-check"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjJDNTVFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzE2QTM0QSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMTZBMzRBIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiPgogICAgICA8cGF0aCBkPSJNLTE0IDJMLTQgMTRMMTYtMTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="check"></div><p>Бесплатный пилот — платите после подтверждения результата</p></div>
+      <div class="result-item reveal"><div class="result-check"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjJDNTVFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzE2QTM0QSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMTZBMzRBIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiPgogICAgICA8cGF0aCBkPSJNLTE0IDJMLTQgMTRMMTYtMTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="check"></div><p>РОП развивает бизнес, HR работает с нами в тандеме</p></div>
+      <div class="result-item reveal"><div class="result-check"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjJDNTVFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzE2QTM0QSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMTZBMzRBIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiPgogICAgICA8cGF0aCBkPSJNLTE0IDJMLTQgMTRMMTYtMTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="check"></div><p>Свобода заниматься стратегией и ростом компании</p></div>
+      <div class="result-item reveal"><div class="result-check"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjJDNTVFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzE2QTM0QSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMTZBMzRBIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiPgogICAgICA8cGF0aCBkPSJNLTE0IDJMLTQgMTRMMTYtMTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="check"></div><p>Создадим CRM-систему под ваши задачи, если её ещё нет</p></div>
+      <div class="result-item reveal"><div class="result-check"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjJDNTVFIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzE2QTM0QSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMTZBMzRBIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiPgogICAgICA8cGF0aCBkPSJNLTE0IDJMLTQgMTRMMTYtMTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDwvZz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNCIgZmlsbD0idXJsKCNoKSIgb3BhY2l0eT0iLjYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="check"></div><p>Бесплатная настройка рекламы в Яндекс Директ и Яндекс Бизнес</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="section" id="faq" style="background:var(--card);">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Вопросы</span>
+      <h2 class="section-title">Частые вопросы</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal"><summary>А если не сработает?</summary><div class="faq-a">Начинаем с бесплатного пилота на 1–2 операторах. Смотрим показатели на реальных данных и вместе решаем, продолжать ли работу. Вы ничего не теряете — без вложений и обязательств.</div></details>
+      <details class="faq-item reveal"><summary>Чьи это сотрудники и кто платит налоги?</summary><div class="faq-a">Операторы оформлены у нас. Вы не платите за них зарплатные налоги, а оплату нашей работы проводите как расходы по договору — это уменьшает налогооблагаемую базу и снижает вашу налоговую нагрузку.</div></details>
+      <details class="faq-item reveal"><summary>Наши данные и клиентская база не уйдут на сторону?</summary><div class="faq-a">Мы работаем в вашей CRM и телефонии. Все звонки, записи и база остаются у вас. Полный контроль и прозрачность — мы ничего не уносим.</div></details>
+      <details class="faq-item reveal"><summary>Как происходит оплата?</summary><div class="faq-a">По договору оказания услуг — по счёту, на банковскую карту или в криптовалюте. Работаем в рамках бюджета, который вы уже закладываете на сотрудников.</div></details>
+      <details class="faq-item reveal"><summary>Сколько занимает запуск?</summary><div class="faq-a">Обычно 14–30 дней до выхода операторов на линию — против 1–3 месяцев при самостоятельном найме и обучении.</div></details>
+      <details class="faq-item reveal"><summary>Можно ли масштабироваться?</summary><div class="faq-a">Да. Мы запускали отделы от 5 до 150 сотрудников. Расширяем команду под рост и сезонные пики, сохраняя стабильную работу.</div></details>
+      <details class="faq-item reveal"><summary>Офис или удалённая работа?</summary><div class="faq-a">У нас есть полностью оборудованный офис со штатными операторами и проверенные удалённые сотрудники. Соберём формат под вашу задачу — офис, удалёнка или смешанный.</div></details>
+      <details class="faq-item reveal"><summary>А если оператор не справляется?</summary><div class="faq-a">Меняем: по согласованию с вами или самостоятельно в режиме «под ключ». Ваша эффективная численность всегда в строю, показатели не проседают.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="section cta-section" id="cta">
+  <div class="container cta-content">
+    <div class="reveal">
+      <h2>Готовы попробовать<br>без рисков?</h2>
+      <p>Свяжитесь с нами — обсудим вашу задачу, посчитаем рентабельность и запустим бесплатный пилот на 1–2 операторах. Без вложений и обязательств.</p>
+      <a href="#cta" class="btn btn-primary" style="font-size:18px; padding: 18px 40px;">Обсудить проект →</a>
+      <div class="cta-contacts">
+        <div class="cta-contact"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjM0I4MkY2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzI1NjNFQiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMjU2M0VCIiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgICA8cGF0aCBkPSJNLTIwIDIwczQtNCA4LTQgOCA0IDEyIDQgOC00IDgtNCIvPgogICAgICA8cGF0aCBkPSJNOC0yMEw4IDQiLz4KICAgICAgPHBhdGggZD0iTS0yMC0yMGMyIDYgNiAxNCAxNCAyMiIvPgogICAgICA8cGF0aCBkPSJNMjAgMjBjLTYtMi0xNC02LTIyLTE0Ii8+CiAgICA8L2c+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMjQiIGZpbGw9InVybCgjaCkiIG9wYWNpdHk9Ii42Ii8+CiAgPC9nPgo8L3N2Zz4=" alt="phone" style="width:24px;height:24px;"> <a href="tel:+79016208405" style="color:#fff;text-decoration:none;font-weight:700;">+7 (901) 620-84-05</a></div>
+        <div class="cta-contact"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNjM2NkYxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzRGNDZFNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjNEY0NkU1IiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgICA8cmVjdCB4PSItMjQiIHk9Ii0xNiIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuMTIpIi8+CiAgICAgIDxwYXRoIGQ9Ik0tMjQtMTZMMCA0TDI0LTE2Ii8+CiAgICA8L2c+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMjQiIGZpbGw9InVybCgjaCkiIG9wYWNpdHk9Ii42Ii8+CiAgPC9nPgo8L3N2Zz4=" alt="mail" style="width:24px;height:24px;"> <a href="mailto:prolinedir@gmail.com" style="color:#fff;text-decoration:none;font-weight:700;">prolinedir@gmail.com</a></div>
+        <div class="cta-contact"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMTRCOEE2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBEOTQ4OCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMEQ5NDg4IiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzLjUiPgogICAgICA8Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iMjAiLz4KICAgICAgPGVsbGlwc2UgY3g9IjAiIGN5PSIwIiByeD0iMTAiIHJ5PSIyMCIvPgogICAgICA8bGluZSB4MT0iLTIwIiB5MT0iMCIgeDI9IjIwIiB5Mj0iMCIvPgogICAgICA8cGF0aCBkPSJNLTE4LTEwQy0xMi0xMCAxMi0xMCAxOC0xMCIvPgogICAgICA8cGF0aCBkPSJNLTE4IDEwQy0xMiAxMCAxMiAxMCAxOCAxMCIvPgogICAgPC9nPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2gpIiBvcGFjaXR5PSIuNiIvPgogIDwvZz4KPC9zdmc+" alt="globe" style="width:24px;height:24px;"> <a href="https://ProLine-center.ru" target="_blank" style="color:#fff;text-decoration:none;font-weight:700;">ProLine-center.ru</a></div>
+        <div class="cta-contact"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjI5RUQ5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFBOEJDNyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjM1JSIgY3k9IjMwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0xMCUiIHk9Ii01JSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTMwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI0IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMUE4QkM3IiBmbG9vZC1vcGFjaXR5PSIuMzUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCw2MCkiPgogICAgICA8cGF0aCBkPSJNLTIyLTRMMjAtMTYgOCAxOC0yIDQtMjItNHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICAgIDxwYXRoIGQ9Ik0tMiA0TDggMTgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgPHBhdGggZD0iTS0yIDRMNi00IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8L2c+CiAgICA8cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMjQiIGZpbGw9InVybCgjaCkiIG9wYWNpdHk9Ii42Ii8+CiAgPC9nPgo8L3N2Zz4=" alt="telegram" style="width:24px;height:24px;"> <a href="https://t.me/DmitriyStrem" target="_blank" style="color:#fff;text-decoration:none;font-weight:700;">@DmitriyStrem</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 ProLine Center. Партнёр по развитию бизнеса.</p>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+/* ─── ENHANCED ANIMATIONS ─── */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Scroll progress bar
+const progress = document.createElement('div');
+progress.className = 'scroll-progress';
+document.body.appendChild(progress);
+
+// Back-to-top button
+const toTop = document.createElement('button');
+toTop.className = 'to-top';
+toTop.setAttribute('aria-label', 'Наверх');
+toTop.innerHTML = '↑';
+document.body.appendChild(toTop);
+toTop.addEventListener('click', () =>
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
+);
+
+let ticking = false;
+function updateScroll() {
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  toTop.classList.toggle('show', h.scrollTop > 600);
+  ticking = false;
+}
+window.addEventListener('scroll', () => {
+  if (!ticking) { requestAnimationFrame(updateScroll); ticking = true; }
+}, { passive: true });
+updateScroll();
+
+// Staggered reveal — delay neighbours within the same container
+document.querySelectorAll('.reveal').forEach(el => {
+  const parent = el.parentElement;
+  if (!parent) return;
+  const sibs = Array.from(parent.children).filter(c => c.classList.contains('reveal'));
+  const i = sibs.indexOf(el);
+  if (i > 0) el.style.transitionDelay = Math.min(i * 80, 480) + 'ms';
+});
+
+// Count-up for numeric stats (animates the number, preserves surrounding text)
+function animateCount(el, target, suffixNode) {
+  const dur = 1400, t0 = performance.now();
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function frame(now) {
+    const p = Math.min((now - t0) / dur, 1);
+    el.firstChild.nodeValue = Math.round(ease(p) * target).toLocaleString('ru-RU') + (suffixNode || '');
+    if (p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+document.querySelectorAll('[data-count]').forEach(el => {
+  const target = parseInt(el.getAttribute('data-count'), 10);
+  const suffix = el.getAttribute('data-suffix') || '';
+  el.textContent = '0' + suffix;
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        if (reduceMotion) { el.textContent = target.toLocaleString('ru-RU') + suffix; }
+        else animateCount(el, target, suffix);
+        obs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  io.observe(el);
+});
+</script>
+</body>
+</html>
