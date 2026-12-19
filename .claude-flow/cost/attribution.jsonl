@@ -1,0 +1,2 @@
+{"v":1,"endedAt":1797591185476,"reason":"other","totalUsd":8.294759,"byAgent":{"main":8.294759},"byTool":{"(model)":7.250566,"Bash":1.044193},"refusals":0,"budget":null}
+{"v":1,"endedAt":1797669224241,"reason":"other","totalUsd":12.376986,"byAgent":{"main":12.215231,"web-fetch":0.161755},"byTool":{"(model)":11.570905,"ToolSearch":0.322163,"SubagentHandback":0.161082,"Agent":0.161082,"mcp__Composio_MCP__COMPOSIO_SEARCH_TOOLS":0.161082,"WebFetch":0.000674},"refusals":0,"budget":null}
